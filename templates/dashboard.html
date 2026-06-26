@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Security Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background: #020b1c;
+            color: white;
+            font-family: Arial;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #18f2d0;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: #0b162c;
+            padding: 25px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(0,255,200,0.15);
+            font-size: 28px;
+        }
+
+        .card span {
+            display: block;
+            font-size: 18px;
+            margin-top: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #0b162c;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid #23344d;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .chart-box {
+            background: #0b162c;
+            border-radius: 18px;
+            padding: 20px;
+            min-height: 320px;
+        }
+
+        .insights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .insight-card {
+            background: #0b162c;
+            border-left: 4px solid #18f2d0;
+            padding: 18px;
+            border-radius: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔐 Cloud Security Monitoring Dashboard</h1>
+
+    <div class="cards">
+        <div class="card">{{ logs }}<span>Logs</span></div>
+        <div class="card">{{ threats }}<span>Threats</span></div>
+        <div class="card">{{ critical }}<span>Critical</span></div>
+        <div class="card">{{ users }}<span>Users</span></div>
+    </div>
+
+    <h2>⚠ Alerts</h2>
+    <table>
+        <tr>
+            <th>Time</th>
+            <th>User</th>
+            <th>Event</th>
+            <th>Severity</th>
+        </tr>
+        {% for alert in alerts %}
+        <tr>
+            <td>{{ alert.time }}</td>
+            <td>{{ alert.user }}</td>
+            <td>{{ alert.event }}</td>
+            <td>{{ alert.severity }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="analytics-grid">
+        <div class="chart-box">
+            <h2>📈 Threat Trend</h2>
+            <canvas id="trendChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h2>🥧 Severity Distribution</h2>
+            <canvas id="severityChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h2>👤 User Risk Scores</h2>
+            <canvas id="riskChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h2>🧠 Anomaly Timeline</h2>
+            <canvas id="timelineChart"></canvas>
+        </div>
+    </div>
+
+    <div class="insights">
+        <div class="insight-card">🚨 Repeated failed logins detected across admin accounts</div>
+        <div class="insight-card">🌐 Shared IP usage suggests suspicious lateral movement</div>
+        <div class="insight-card">🧠 UEBA anomaly engine flagged new user-device behavior</div>
+    </div>
+
+    <script>
+        new Chart(document.getElementById('trendChart'), {
+            type: 'line',
+            data: {
+                labels: ['10:30','10:32','10:34','10:36','10:38'],
+                datasets: [{
+                    label: 'Threats',
+                    data: [1,3,2,5,6],
+                    borderColor: '#36a2eb'
+                }]
+            }
+        });
+
+        new Chart(document.getElementById('severityChart'), {
+            type: 'pie',
+            data: {
+                labels: ['Low','High','Critical'],
+                datasets: [{
+                    data: [2,2,6]
+                }]
+            }
+        });
+
+        new Chart(document.getElementById('riskChart'), {
+            type: 'bar',
+            data: {
+                labels: ['admin','john','mary','user2'],
+                datasets: [{
+                    label: 'Risk Score',
+                    data: [95,80,88,75]
+                }]
+            }
+        });
+
+        new Chart(document.getElementById('timelineChart'), {
+            type: 'line',
+            data: {
+                labels: ['T1','T2','T3','T4','T5'],
+                datasets: [{
+                    label: 'Anomaly Score',
+                    data: [20,40,75,55,90]
+                }]
+            }
+        });
+    </script>
+</body>
+</html>
+
